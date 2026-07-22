@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gakpjoe EMC Services Ltd — Electrical, Mechanical, Civil & Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0A1B30;
+    --navy-panel: #0F2440;
+    --navy-panel-2: #14304F;
+    --line: #3D6D9E;
+    --line-soft: rgba(61,109,158,0.35);
+    --copper: #C1791E;
+    --copper-bright: #F0AC52;
+    --teal: #33C2AE;
+    --coral: #F0705A;
+    --violet: #9C87F2;
+    --paper: #EEF0F4;
+    --paper-2: #E3E7ED;
+    --ink: #0A1B30;
+    --steel: #93A0B3;
+    --steel-dark: #5A6577;
+    --white: #F7F8FA;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy);
+    color:var(--white);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 40px;
+  }
+
+  /* ===== NAV ===== */
+  .site-head{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+  }
+  .topbar{
+    background:var(--navy-panel);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    padding:9px 0;
+  }
+  .topbar .wrap{display:flex;justify-content:flex-end;gap:28px;flex-wrap:wrap;}
+  .topbar a{font-size:12px;color:var(--steel);display:flex;align-items:center;gap:6px;}
+  .topbar a:hover{color:var(--copper-bright);}
+  .topbar .dot{width:5px;height:5px;border-radius:50%;background:var(--teal);}
+  header{
+    padding:22px 0;
+    background:rgba(10,27,48,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.07);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{
+    width:34px;height:34px;
+    border-radius:6px;
+    background:linear-gradient(135deg, var(--copper) 0%, var(--copper-bright) 100%);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+    box-shadow:0 0 18px rgba(240,172,82,0.35);
+  }
+  .brand-mark::before{
+    content:'';
+    position:absolute;
+    width:14px;height:2px;
+    background:var(--navy);
+  }
+  .brand-mark::after{
+    content:'';
+    position:absolute;
+    width:2px;height:14px;
+    background:var(--navy);
+  }
+  .brand-name{font-size:16px;font-weight:600;letter-spacing:0.02em;}
+  .brand-sub{font-size:10px;color:var(--steel);letter-spacing:0.18em;font-family:'IBM Plex Mono',monospace;margin-top:1px;}
+  .nav-links{display:flex;gap:34px;align-items:center;}
+  .nav-links a{font-size:13.5px;color:var(--steel);transition:color 0.2s;}
+  .nav-links a:hover{color:var(--copper-bright);}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 22px;
+    border-radius:4px;
+    font-size:13px;
+    font-weight:500;
+    border:1px solid var(--copper-bright);
+    color:var(--copper-bright);
+    transition:all 0.2s;
+    white-space:nowrap;
+  }
+  .btn:hover{background:var(--copper-bright);color:var(--navy);box-shadow:0 0 22px rgba(240,172,82,0.4);}
+  .btn-solid{
+    background:linear-gradient(135deg, var(--copper) 0%, var(--copper-bright) 100%);
+    color:var(--navy);
+    border:1px solid transparent;
+    box-shadow:0 4px 20px rgba(240,172,82,0.25);
+  }
+  .btn-solid:hover{filter:brightness(1.08);box-shadow:0 4px 28px rgba(240,172,82,0.45);}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding:216px 0 100px;
+    overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute;
+    top:-260px;left:50%;
+    transform:translateX(-50%);
+    width:1100px;height:700px;
+    background:
+      radial-gradient(closest-side, rgba(240,172,82,0.22), transparent),
+      radial-gradient(closest-side at 70% 60%, rgba(51,194,174,0.14), transparent 70%);
+    z-index:0;
+  }
+  .hero-grid{
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.16;
+    mask-image:linear-gradient(to bottom, black, transparent 85%);
+    z-index:0;
+  }
+  .hero-inner{position:relative;z-index:2;}
+  .eyebrow{
+    font-size:11.5px;
+    color:var(--copper-bright);
+    margin-bottom:22px;
+    display:flex;gap:10px;align-items:center;
+    flex-wrap:wrap;
+  }
+  .eyebrow-pill{
+    padding:5px 12px;
+    border-radius:20px;
+    border:1px solid rgba(240,172,82,0.4);
+    background:rgba(240,172,82,0.08);
+  }
+  .hero h1{
+    font-size:56px;
+    line-height:1.08;
+    max-width:840px;
+    color:var(--white);
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg, var(--copper-bright) 10%, var(--teal) 90%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p.lede{
+    max-width:540px;
+    margin-top:26px;
+    font-size:16px;
+    color:var(--steel);
+  }
+  .hero-actions{display:flex;gap:16px;margin-top:42px;}
+
+  .schematic-wrap{
+    margin-top:90px;
+    border-top:1px solid rgba(255,255,255,0.08);
+    padding-top:36px;
+  }
+  .schematic-label{
+    display:flex;justify-content:space-between;
+    font-size:10.5px;
+    color:var(--steel-dark);
+    margin-bottom:14px;
+  }
+  svg.schematic{width:100%;height:auto;display:block;}
+  .schem-line{
+    fill:none;
+    stroke:var(--line);
+    stroke-width:1.6;
+    stroke-dasharray:8 6;
+  }
+  .schem-line.live{
+    stroke:var(--copper-bright);
+    stroke-dasharray:6 460;
+    animation:flow 5s linear infinite;
+    filter:drop-shadow(0 0 4px rgba(240,172,82,0.6));
+  }
+  .schem-node{fill:var(--navy);stroke:var(--copper-bright);stroke-width:1.8;}
+  .schem-node.dim{stroke:var(--teal);}
+  .schem-text{font-family:'IBM Plex Mono',monospace;font-size:9.5px;fill:var(--steel);letter-spacing:0.05em;}
+  @keyframes flow{
+    from{stroke-dashoffset:0;}
+    to{stroke-dashoffset:-466;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .schem-line.live{animation:none;stroke-dasharray:6 6;}
+  }
+
+  /* ===== SERVICES ===== */
+  .section{padding:110px 0;}
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:56px;
+    gap:40px;
+    flex-wrap:wrap;
+  }
+  .section-tag{font-size:11.5px;color:var(--copper-bright);margin-bottom:14px;}
+  .section-head h2{font-size:34px;max-width:520px;color:var(--white);}
+  .section-head p{max-width:340px;color:var(--steel);font-size:14.5px;}
+
+  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;}
+  .service{
+    background:var(--navy-panel);
+    padding:34px 26px;
+    transition:background 0.25s, transform 0.25s;
+    border-top:2px solid transparent;
+  }
+  .service:hover{background:var(--navy-panel-2);transform:translateY(-3px);}
+  .service .icon{
+    width:38px;height:38px;
+    border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:22px;
+  }
+  .service .icon svg{width:18px;height:18px;}
+  .service .num{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--steel-dark);margin-bottom:10px;}
+  .service h3{font-size:18px;color:var(--white);margin-bottom:12px;}
+  .service p{font-size:13.5px;color:var(--steel);margin-bottom:18px;}
+  .service ul{list-style:none;}
+  .service li{
+    font-size:12px;color:var(--steel-dark);
+    padding-left:16px;position:relative;margin-bottom:8px;
+  }
+  .service li::before{
+    content:'';position:absolute;left:0;top:7px;
+    width:6px;height:1px;
+  }
+
+  .s-electrical{border-top-color:var(--copper-bright);}
+  .s-electrical .icon{background:rgba(240,172,82,0.14);color:var(--copper-bright);}
+  .s-electrical li::before{background:var(--copper-bright);}
+
+  .s-mechanical{border-top-color:var(--teal);}
+  .s-mechanical .icon{background:rgba(51,194,174,0.14);color:var(--teal);}
+  .s-mechanical li::before{background:var(--teal);}
+
+  .s-civil{border-top-color:var(--coral);}
+  .s-civil .icon{background:rgba(240,112,90,0.14);color:var(--coral);}
+  .s-civil li::before{background:var(--coral);}
+
+  .s-automation{border-top-color:var(--violet);}
+  .s-automation .icon{background:rgba(156,135,242,0.16);color:var(--violet);}
+  .s-automation li::before{background:var(--violet);}
+
+  /* ===== PROCESS ===== */
+  .process-band{background:var(--navy-panel);position:relative;overflow:hidden;}
+  .process-band::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg, var(--copper-bright), var(--teal), var(--coral), var(--violet));
+  }
+  .process{display:flex;border-top:1px solid rgba(255,255,255,0.08);}
+  .step{
+    flex:1;
+    padding:32px 24px 32px 0;
+    border-right:1px solid rgba(255,255,255,0.08);
+    position:relative;
+  }
+  .step:last-child{border-right:none;padding-right:0;}
+  .step .num{font-family:'IBM Plex Mono',monospace;color:var(--copper-bright);font-size:13px;margin-bottom:16px;}
+  .step h4{font-size:14.5px;color:var(--white);margin-bottom:8px;font-weight:500;font-family:'IBM Plex Sans',sans-serif;}
+  .step p{font-size:12.5px;color:var(--steel);}
+
+  /* ===== CLIENTS (light spec-sheet section) ===== */
+  .clients{
+    background:var(--paper);
+    color:var(--ink);
+    padding:100px 0 110px;
+  }
+  .clients .section-tag{color:var(--copper);}
+  .clients .section-head h2{color:var(--ink);}
+  .clients .section-head p{color:var(--steel-dark);}
+  .client-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    border-top:1px solid var(--paper-2);
+    border-left:1px solid var(--paper-2);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .client-cell{
+    border-right:1px solid var(--paper-2);
+    border-bottom:1px solid var(--paper-2);
+    aspect-ratio:5/3;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    padding:14px;
+    text-align:center;
+    transition:background 0.2s, transform 0.2s;
+    background:var(--paper);
+  }
+  .client-cell:hover{background:var(--white);transform:translateY(-2px);box-shadow:0 8px 24px rgba(10,27,48,0.08);}
+  .client-index{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9px;
+    color:var(--copper);
+    align-self:flex-start;
+  }
+  .client-mark{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    color:var(--ink);
+    letter-spacing:0.01em;
+  }
+  .client-sub{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9px;
+    color:var(--steel-dark);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+
+  /* ===== CTA STRIP ===== */
+  .cta-strip{
+    padding:90px 0;
+    border-top:1px solid rgba(255,255,255,0.08);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    background:linear-gradient(180deg, var(--navy) 0%, var(--navy-panel) 100%);
+  }
+  .cta-strip .wrap{
+    display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;
+  }
+  .cta-strip h2{font-size:30px;max-width:520px;color:var(--white);}
+  .cta-strip .sub{color:var(--steel);font-size:14px;margin-top:10px;}
+
+  /* ===== FOOTER ===== */
+  footer{padding:70px 0 40px;}
+  .foot-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:50px;
+  }
+  .foot-col h5{
+    font-size:11px;color:var(--steel-dark);
+    margin-bottom:18px;
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing:0.1em;
+  }
+  .foot-col p, .foot-col a{
+    display:block;
+    font-size:13.5px;color:var(--steel);
+    margin-bottom:10px;
+  }
+  .foot-col a:hover{color:var(--copper-bright);}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,0.08);
+    padding-top:26px;
+    display:flex;justify-content:space-between;
+    font-size:12px;color:var(--steel-dark);
+    flex-wrap:wrap;gap:10px;
+  }
+
+  @media (max-width:1000px){
+    .services{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:900px){
+    .wrap{padding:0 22px;}
+    .hero{padding:150px 0 70px;}
+    .hero h1{font-size:36px;}
+    .process{flex-direction:column;}
+    .step{border-right:none;border-bottom:1px solid rgba(255,255,255,0.08);padding:26px 0;}
+    .client-grid{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .topbar{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="site-head">
+  <div class="topbar">
+    <div class="wrap">
+      <a href="tel:+233"><span class="dot"></span>+233 __ ___ ____</a>
+      <a href="mailto:info@gakpjoeemc.com">info@gakpjoeemc.com</a>
+      <a href="#contact">Tema, Greater Accra, Ghana</a>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="brand">
+          <div class="brand-mark"></div>
+          <div>
+            <div class="brand-name">GAKPJOE</div>
+            <div class="brand-sub">EMC SERVICES LTD</div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#clients">Clients</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a href="#contact" class="btn btn-solid">Request a quote</a>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">
+      <span class="eyebrow-pill mono">Electrical</span>
+      <span class="eyebrow-pill mono">Mechanical</span>
+      <span class="eyebrow-pill mono">Civil</span>
+      <span class="eyebrow-pill mono">Automation</span>
+    </div>
+    <h1>Engineering the systems <em>Ghana's industry</em> runs on.</h1>
+    <p class="lede">Gakpjoe Electrical Mechanical &amp; Civil Services Ltd designs, installs and maintains the power, plant, structural and automation systems behind manufacturing operations across Ghana.</p>
+    <div class="hero-actions">
+      <a href="#clients" class="btn btn-solid">See who we work with</a>
+      <a href="#contact" class="btn">Talk to our team</a>
+    </div>
+
+    <div class="schematic-wrap">
+      <div class="schematic-label mono">
+        <span>Fig. 01 — LV distribution &amp; plant supply, single-line</span>
+        <span>ECG-compliant</span>
+      </div>
+      <svg class="schematic" viewBox="0 0 1100 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simplified single-line diagram showing power flowing from substation to transformer to a manufacturing plant">
+        <line x1="60" y1="70" x2="1040" y2="70" class="schem-line"/>
+        <line x1="60" y1="70" x2="1040" y2="70" class="schem-line live"/>
+
+        <rect x="30" y="46" width="60" height="48" rx="3" class="schem-node"/>
+        <text x="60" y="118" text-anchor="middle" class="schem-text">SUBSTATION</text>
+
+        <circle cx="310" cy="70" r="22" class="schem-node dim"/>
+        <circle cx="310" cy="70" r="13" class="schem-node dim"/>
+        <text x="310" y="118" text-anchor="middle" class="schem-text">TRANSFORMER</text>
+
+        <path d="M570 60 L590 60 L570 80 L590 80" class="schem-line" fill="none"/>
+        <text x="580" y="118" text-anchor="middle" class="schem-text">LV BOARD</text>
+
+        <rect x="750" y="40" width="70" height="60" rx="3" class="schem-node dim"/>
+        <text x="785" y="118" text-anchor="middle" class="schem-text">CONTROL PANEL</text>
+
+        <rect x="960" y="30" width="70" height="80" rx="3" class="schem-node"/>
+        <path d="M975 90 L985 60 L995 90 L1005 60 L1015 90" class="schem-line" fill="none" stroke="var(--copper-bright)" stroke-dasharray="none"/>
+        <text x="995" y="128" text-anchor="middle" class="schem-text">MANUFACTURING PLANT</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag mono">What we deliver</div>
+        <h2>Four disciplines. One site team.</h2>
+      </div>
+      <p>Most plant projects fail at the handoff between trades. We run electrical, mechanical, civil and automation work under one contract, one schedule and one point of accountability.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="services">
+      <div class="service s-electrical">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 L4 14 h6 l-1 8 9-12h-6z"/></svg></div>
+        <div class="num mono">01 / Electrical</div>
+        <h3>Power &amp; distribution</h3>
+        <p>LV and MV distribution, panel building and industrial wiring for factories and industrial sites.</p>
+        <ul>
+          <li>LV network design &amp; installation</li>
+          <li>Switchgear &amp; panel building</li>
+          <li>Earthing &amp; lightning protection</li>
+          <li>Standby power &amp; automatic transfer</li>
+        </ul>
+      </div>
+      <div class="service s-mechanical">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg></div>
+        <div class="num mono">02 / Mechanical</div>
+        <h3>Plant &amp; equipment</h3>
+        <p>Installation and commissioning of production, utility and process equipment.</p>
+        <ul>
+          <li>Plant &amp; equipment installation</li>
+          <li>Piping &amp; process systems</li>
+          <li>HVAC &amp; industrial ventilation</li>
+          <li>Preventive maintenance contracts</li>
+        </ul>
+      </div>
+      <div class="service s-civil">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M4 21V9l8-6 8 6v12M9 21v-6h6v6"/></svg></div>
+        <div class="num mono">03 / Civil</div>
+        <h3>Structure &amp; site works</h3>
+        <p>Foundations and structural work built to support the plant above and below ground.</p>
+        <ul>
+          <li>Equipment foundations</li>
+          <li>Structural steel &amp; concrete works</li>
+          <li>Site development &amp; drainage</li>
+          <li>Plant building &amp; renovation works</li>
+        </ul>
+      </div>
+      <div class="service s-automation">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h.01M9 15h.01M15 9h.01M15 15h.01M12 9v6"/></svg></div>
+        <div class="num mono">04 / Automation</div>
+        <h3>Control &amp; monitoring</h3>
+        <p>Control system integration that keeps plant managers informed in real time.</p>
+        <ul>
+          <li>PLC &amp; SCADA integration</li>
+          <li>Control panel programming</li>
+          <li>Process automation upgrades</li>
+          <li>Remote monitoring &amp; fault alerts</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process-band" id="process">
+  <div class="wrap section" style="padding-top:80px;padding-bottom:80px;">
+    <div class="section-head">
+      <div>
+        <div class="section-tag mono">How we work</div>
+        <h2>From survey to sign-off.</h2>
+      </div>
+      <p>A fixed five-stage sequence on every project, so a plant manager always knows what stage the work is at.</p>
+    </div>
+    <div class="process">
+      <div class="step">
+        <div class="num">01</div>
+        <h4>Site survey &amp; assessment</h4>
+        <p>Existing infrastructure, load requirements and site constraints reviewed on the ground.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h4>Design &amp; engineering</h4>
+        <p>Electrical, mechanical, civil and automation drawings prepared and signed off before work starts.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h4>Procurement &amp; installation</h4>
+        <p>Materials sourced and installation carried out by trade-specific site crews.</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h4>Testing &amp; commissioning</h4>
+        <p>Full system testing against ECG and manufacturer standards before handover.</p>
+      </div>
+      <div class="step">
+        <div class="num">05</div>
+        <h4>Maintenance &amp; support</h4>
+        <p>Ongoing service contracts to keep plant systems running at full uptime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clients" id="clients">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag mono">Trusted by</div>
+        <h2>Ghana's leading manufacturers.</h2>
+      </div>
+      <p>Electrical, mechanical, civil and automation works delivered for plants across the food, beverage and industrial sector.</p>
+    </div>
+    <div class="client-grid">
+      <div class="client-cell"><div class="client-index">01</div><div class="client-mark">Unilever</div><div class="client-sub">PLC</div></div>
+      <div class="client-cell"><div class="client-index">02</div><div class="client-mark">Wilmar</div><div class="client-sub">Africa</div></div>
+      <div class="client-cell"><div class="client-index">03</div><div class="client-mark">GSFI</div><div class="client-sub">Ghana Speciality Fat Ind.</div></div>
+      <div class="client-cell"><div class="client-index">04</div><div class="client-mark">Pioneer</div><div class="client-sub">Food Cannery Ltd</div></div>
+      <div class="client-cell"><div class="client-index">05</div><div class="client-mark">GB Africa</div><div class="client-sub">Foods</div></div>
+      <div class="client-cell"><div class="client-index">06</div><div class="client-mark">Lube Oil</div><div class="client-sub">Company Ltd</div></div>
+      <div class="client-cell"><div class="client-index">07</div><div class="client-mark">FMG</div><div class="client-sub">Flour Mills of Ghana Ltd</div></div>
+      <div class="client-cell"><div class="client-index">08</div><div class="client-mark">Coca-Cola</div><div class="client-sub">Bottling Company Ghana</div></div>
+      <div class="client-cell"><div class="client-index">09</div><div class="client-mark">Polytank</div><div class="client-sub">Ghana Ltd</div></div>
+      <div class="client-cell"><div class="client-index">10</div><div class="client-mark">Avnash</div><div class="client-sub">Industries</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="wrap">
+    <div>
+      <h2>Have a plant that needs power, structure or automation?</h2>
+      <div class="sub">Site surveys are typically scheduled within a week of first contact.</div>
+    </div>
+    <a href="#contact" class="btn btn-solid">Request a site survey</a>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h5>GAKPJOE EMC SERVICES LTD</h5>
+        <p style="color:var(--steel);max-width:260px;">Electrical, mechanical, civil and automation engineering services for industrial and manufacturing sites across Ghana.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <a href="#">+233 __ ___ ____</a>
+        <a href="#">info@gakpjoeemc.com</a>
+        <a href="#">Tema, Greater Accra, Ghana</a>
+      </div>
+      <div class="foot-col">
+        <h5>Services</h5>
+        <a href="#services">Electrical</a>
+        <a href="#services">Mechanical</a>
+        <a href="#services">Civil</a>
+        <a href="#services">Automation</a>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <a href="#process">Our process</a>
+        <a href="#clients">Clients</a>
+        <a href="#contact">Get a quote</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Gakpjoe Electrical Mechanical &amp; Civil Services Ltd</span>
+      <span class="mono">Mockup concept — not a live site</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+# Mockweb2
